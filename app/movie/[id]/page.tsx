@@ -7,6 +7,7 @@ import { Navbar } from '@/components/navbar'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { ChevronLeft } from 'lucide-react'
+import { use } from 'react'
 
 const MOVIE_DETAILS: Record<string, any> = {
   '1': {
@@ -79,11 +80,12 @@ const SHOWTIMES = [
   { id: '5', time: '10:00 PM', format: '2D', price: 8 },
 ]
 
-export default function MovieDetailsPage({ params }: { params: { id: string } }) {
+export default function MovieDetailsPage({ params }: { params: Promise<{ id: string }> }) {
   const [selectedShowtime, setSelectedShowtime] = useState<string | null>(null)
   const [selectedDate, setSelectedDate] = useState<string>('2024-02-15')
   
-  const movie = MOVIE_DETAILS[params.id] || MOVIE_DETAILS['1']
+  const { id } = use(params)
+  const movie = MOVIE_DETAILS[id] || MOVIE_DETAILS['1']
 
   const handleProceed = () => {
     if (selectedShowtime) {
