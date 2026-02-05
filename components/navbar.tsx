@@ -15,9 +15,16 @@ export function Navbar() {
             <Link href="/bookings" className="text-sm text-foreground hover:text-primary transition-colors">
               My Bookings
             </Link>
-            <Button variant="outline" size="sm">
-              Sign In
-            </Button>
+            <Link href="/signin">
+              <Button variant="outline" size="sm">
+                Sign In
+              </Button>
+            </Link>
+            <Link href="/signup">
+              <Button size="sm" className="bg-primary hover:bg-primary/90">
+                Sign Up
+              </Button>
+            </Link>
           </div>
         </div>
       </div>
